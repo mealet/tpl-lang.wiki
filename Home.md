@@ -202,3 +202,20 @@ print(a); // 100
 int32* c;
 *c = 100;
 ```
+
+# Imports
+Syntax: **import** **"**path**"** <br/>
+Note: Compiler will parse code of module and compile it right in place where import was did
+
+### Example:
+```c
+// some.tpl
+define int32 foo(int32 a) {
+  return a * 2;
+};
+
+// main.tpl
+import "some.tpl";
+
+print(foo(5)); // 10
+```

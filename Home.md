@@ -96,14 +96,17 @@ a /= 5;
 | < | Less |
 | == | Equals |
 | != | Not Equals |
+| && | And |
+| \|\| | Or |
 
 ### Example
 ```c
-// boolean operations/comparisons always returns boolean type
-bool bigger = 5 < 10;
-bool smaller = 100 < 200;
-bool equals = 50 == 50;
-bool not_equals = 1 != 2;
+5 < 10;
+100 < 200;
+50 == 50;
+1 != 2;
+1 == 1 && 5 < 10
+15 > 20 || 2 == 2
 ```
 
 # Constructions

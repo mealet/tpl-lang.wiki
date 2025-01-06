@@ -145,13 +145,13 @@ a /= 5;
 > ```
 
 > **For**
-> - Syntax: **for** _VARNAME_ **in** _ITERATOR_ **{** _code_ **};**
-> - Description: Iterates over provided _ITERATOR_ and puts the value into _VARNAME_. For now supported only integer types.
+> - Syntax: **for (**_INITIALIZER_**;** _CONDITION_**;** _ITERATOR_**) {** _code_ **}**
+> - Description: Initializes code from _initializer` and executing code with _iterator_ untill _condition_ is true
 > - Example:
 > ```c
-> for i in 10 {
+> for (int8 i; i < 5; i++) {
 >   print(i);
-> };
+> }
 > ```
 
 # Built-in Functions

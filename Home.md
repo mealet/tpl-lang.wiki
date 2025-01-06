@@ -68,6 +68,8 @@ int32* another_ptr;
 | * | Multiply | Integer Size Limits |
 | / | Divide | Integer Size Limits, Cannot Divide By Zero |
 
+**Supported Types For Binary Operations:** `int8/int16/int32/int64`
+
 ### Example
 ```c
 int32 a = 10;
@@ -99,6 +101,8 @@ a /= 5;
 | && | And |
 | \|\| | Or |
 
+**Supported Types For Boolean Operations:** `int8/int16/int32/int64`, `bool`, `str`
+
 ### Example
 ```c
 5 < 10
@@ -107,6 +111,12 @@ a /= 5;
 1 != 2
 1 == 1 && 5 < 10
 15 > 20 || 2 == 2
+
+// or test strings
+
+"abc" == "abc"
+"abc" != "some"
+"a" < "lalala"
 ```
 
 # Constructions
@@ -147,14 +157,16 @@ a /= 5;
 # Built-in Functions
 | Function | Type | Arguments | Description | Used C Functions |
 |:---------|:-----|:----------|:------------|:-----------------|
-| print | void | _integers/strings/booleans/arrays/void_ | Prints provided arguments to stdout | printf |
+| print | int32 | _integers/strings/booleans/arrays/void_ | Prints provided arguments to stdout | printf |
+| input | int32 | _string_ (OPTIONAL) | Prints provided string (if not provided leaves empty) and takes input from user | scanf |
 | concat | str | _string_, _string_ | Returns two connected strings | strcat |
 | type | str | _any_ | Returns type of provided argument | |
+| len | int16 | _array_ | Returns length of an array | |
 | to_str | str | _any_ | Returns stringified value of argument | sprintf |
 | to_int8 | int8 | _any integer_ | Converts any integer to int8 by truncating | |
-| to_int16 | int16 | _any integer_ | Converts any integer to int16 by truncating or extending bits | |
-| to_int32 | int32 | _any intege_ | Converts any integer to int32 by truncating or extending bits | |
-| to_int64 | int64 | _any integer_ | Converts any integer to int64 by truncating or extending bits | |
+| to_int16 | int16 | _any integer/string_ | Converts any integer to int16 by truncating or extending bits | |
+| to_int32 | int32 | _any intege/string_ | Converts any integer to int32 by truncating or extending bits | |
+| to_int64 | int64 | _any integer/string_ | Converts any integer to int64 by truncating or extending bits | |
 
 # Defining Functions
 ## Default Functions
@@ -201,9 +213,31 @@ int32* b = &a;
 
 *b = 100;
 print(a); // 100
+print(*b); // 100
+
+// or you can just
 
 int32* c;
 *c = 100;
+```
+
+# Arrays
+Syntax: **type[**LENGTH**]** _varname_ = **[**value1, value2, ...**]**
+Similar syntax: **auto** _varname_ = **[**value1, value2, ...**]**
+
+### Example:
+```c
+int32[3] a = [1, 2, 3];
+// similar as
+auto a = [1, 2, 3];
+
+print(a); // [1, 2, 3]
+print(a[0]); // 1
+
+a[0] = 15;
+
+print(a); // [15, 2, 3]
+print(a[0]); // 15
 ```
 
 # Imports

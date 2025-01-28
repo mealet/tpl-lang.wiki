@@ -1,2 +1,0 @@
-## tpl-lang <br/>
-[LICENSE](https://github.com/mealet/tpl-lang/blob/main/LICENSE) **|** [CONTRIBUTION GUIDE](https://github.com/mealet/tpl-lang/blob/main/CONTRIBUTING.md) **|** [RELEASE](https://github.com/mealet/tpl-lang/releases/latest)
